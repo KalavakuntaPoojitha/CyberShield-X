@@ -1,5 +1,7 @@
-# SentinelCore | Cyber Threat Intelligence & Security Operations Platform
+# CyberShield-X | Cyber Threat Intelligence & Security Operations Platform
+## 🌐 Live Prototype
 
+[CyberShield-X – Live Dashboard](https://sentinelcore-platform.vercel.app/)
 A full-featured cybersecurity SOC (Security Operations Center) platform built with React. It looks and works like a real product that security teams use to monitor threats, investigate alerts, and respond to incidents. Everything updates in real time events stream in, charts move, metrics change so it feels alive, not like a static demo.
 
 You can try different user roles (SOC Analyst, Executive, Compliance Officer, etc.) and the navigation, dashboards, and permissions change based on who you are.
