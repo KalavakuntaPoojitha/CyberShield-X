@@ -1,0 +1,26 @@
+import { useState } from 'react';
+import { incidents } from '@/data/mock';
+import { SeverityBadge } from '@/components/ui/SeverityBadge';
+import { cn } from '@/utils/cn';
+import { Search, Clock, Users, AlertTriangle, XCircle } from 'lucide-react';
+
+const statusColors = { open:'text-red-400 bg-red-500/10', investigating:'text-blue-400 bg-blue-500/10', contained:'text-yellow-400 bg-yellow-500/10', resolved:'text-green-400 bg-green-500/10', closed:'text-dark-400 bg-dark-600' };
+
+export default function IncidentsPage() {
+  const [search,setSearch]=useState(''); const [statusFilter,setStatusFilter]=useState('all'); const [selectedId,setSelectedId]=useState(null);
+  const filtered=incidents.filter(i=>{if(statusFilter!=='all'&&i.status!==statusFilter)return false;if(search){const q=search.toLowerCase();return i.title.toLowerCase().includes(q)||i.id.toLowerCase().includes(q);}return true});
+  const selected=selectedId?incidents.find(i=>i.id===selectedId):null;
+  const formatDate=(ts)=>new Date(ts).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+
+  return (
+    <div className="space-y-4">
+      <div className="page-header"><h1 className="page-title">Incident Management</h1><p className="page-subtitle">{incidents.length} incidents • {incidents.filter(i=>i.status==='investigating'||i.status==='open').length} active</p></div>
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">{['open','investigating','contained','resolved','closed'].map(status=><button key={status} onClick={()=>setStatusFilter(statusFilter===status?'all':status)} className={cn('stat-card text-left',statusFilter===status&&'ring-1 ring-accent-500')}><span className="stat-label capitalize">{status}</span><span className="stat-value text-lg">{incidents.filter(i=>i.status===status).length}</span></button>)}</div>
+      <div className="flex flex-wrap items-center gap-3"><div className="relative flex-1 min-w-[200px] max-w-md"><Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-dark-400"/><input type="text" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search incidents..." className="input pl-9"/></div></div>
+      <div className="flex gap-4 flex-col lg:flex-row">
+        <div className="card flex-1 min-w-0"><div className="table-container"><table className="data-table"><thead><tr><th>ID</th><th>Severity</th><th>Incident</th><th>Status</th><th>Assignee</th><th>Alerts</th><th>Assets</th><th>Created</th></tr></thead><tbody>{filtered.map(inc=><tr key={inc.id} onClick={()=>setSelectedId(inc.id)} className={cn(selectedId===inc.id&&'!bg-dark-700/50')}><td className="text-xs font-mono text-accent-400">{inc.id}</td><td><SeverityBadge severity={inc.severity}/></td><td><p className="text-sm text-dark-100 max-w-[280px] truncate">{inc.title}</p><p className="text-xs text-dark-500">{inc.category}</p></td><td><span className={cn('badge capitalize',statusColors[inc.status])}>{inc.status}</span></td><td className="text-xs text-dark-300">{inc.assignee}</td><td className="text-sm text-dark-300 tabular-nums">{inc.alertCount}</td><td className="text-sm text-dark-300 tabular-nums">{inc.affectedAssets.length}</td><td className="text-xs text-dark-400 tabular-nums">{formatDate(inc.createdAt)}</td></tr>)}</tbody></table></div></div>
+        {selected&&<div className="card w-full lg:w-[400px] shrink-0"><div className="card-header"><h3 className="text-sm font-medium text-white">{selected.id}</h3><button onClick={()=>setSelectedId(null)} className="btn-ghost p-1 rounded"><XCircle size={16} className="text-dark-400"/></button></div><div className="card-body space-y-4"><h4 className="text-base font-medium text-white">{selected.title}</h4><div className="flex gap-2 flex-wrap"><SeverityBadge severity={selected.severity}/><span className={cn('badge capitalize',statusColors[selected.status])}>{selected.status}</span></div><p className="text-sm text-dark-300 leading-relaxed">{selected.description}</p><div className="divider"/><div className="grid grid-cols-2 gap-3 text-xs"><div><p className="text-dark-500 uppercase tracking-wider mb-0.5">Assignee</p><p className="text-dark-200 flex items-center gap-1"><Users size={10}/>{selected.assignee}</p></div><div><p className="text-dark-500 uppercase tracking-wider mb-0.5">Category</p><p className="text-dark-200">{selected.category}</p></div><div><p className="text-dark-500 uppercase tracking-wider mb-0.5">Time to Detect</p><p className="text-dark-200 flex items-center gap-1"><Clock size={10}/>{selected.ttd}m</p></div><div><p className="text-dark-500 uppercase tracking-wider mb-0.5">Time to Respond</p><p className="text-dark-200 flex items-center gap-1"><Clock size={10}/>{selected.ttr>0?`${selected.ttr}m`:'In progress'}</p></div></div><div><p className="text-dark-500 uppercase tracking-wider text-xs mb-1.5">Affected Assets</p><div className="flex flex-wrap gap-1">{selected.affectedAssets.map(a=><span key={a} className="badge bg-dark-700 text-dark-200 font-mono text-xs">{a}</span>)}</div></div><div className="flex gap-2"><button className="btn btn-primary flex-1 text-xs"><AlertTriangle size={12}/>Escalate</button><button className="btn btn-secondary flex-1 text-xs">Add Note</button></div></div></div>}
+      </div>
+    </div>
+  );
+}
