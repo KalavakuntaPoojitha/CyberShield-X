@@ -504,7 +504,7 @@ setInterval(queryElastic, 5000);
 
 ## 👤 Author
 
-**Rishabh Sankhla**
+**Poojitha K**
 - 🛡️ Certified Ethical Hacker (CEH v13) — EC-Council
 - 🔴 CRTOM — Red Team Operations & Management
 - 🏆 Top 2% Globally — TryHackMe (Risank7714)

@@ -8,7 +8,7 @@ Usage:
 Requirements:
     pip install stix2   (optional — script also works without it using raw JSON)
 
-Author: Rishabh Sankhla | CEH v13 | CyberSOC SIEM v2.0
+Author: Poojitha K | CEH v13 | CyberSOC SIEM v2.0
 """
 
 import json

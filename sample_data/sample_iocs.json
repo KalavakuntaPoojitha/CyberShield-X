@@ -2,7 +2,7 @@
   "description": "Sample IOC data for CyberSOC SIEM Dashboard v2.0. STIX 2.1 compatible via exportSTIX().",
   "schema_version": "2.0",
   "export_date": "2026-06-28T14:00:00Z",
-  "analyst": "Rishabh Sankhla",
+  "analyst": "Poojitha K",
   "iocs": [
     {
       "id": "IOC-001",

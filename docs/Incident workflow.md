@@ -180,4 +180,4 @@ For incidents involving government systems, critical infrastructure, or personal
 
 ---
 
-*Author: Rishabh Sankhla | CEH v13 | CyberSOC SIEM Platform v2.0 | 2026*
+*Author: Poojitha K | CEH v13 | CyberSOC SIEM Platform v2.0 | 2026*

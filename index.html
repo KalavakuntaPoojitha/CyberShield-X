@@ -295,8 +295,8 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-hei
   <div class="hdr-time"><span id="hdrDate" style="font-size:.56rem;color:var(--text3);"></span><span id="hdrTime">--:--:-- UTC</span></div>
   <button class="save-btn" onclick="manualSave()" title="Save to localStorage">💾 Save</button>
   <div class="analyst-chip">
-    <div class="av">RS</div>
-    <div><div class="analyst-name">Rishabh Sankhla</div><div class="analyst-role">SOC Analyst L1 · CEH v13 · CRTOM</div></div>
+    <div class="av">PK</div>
+    <div><div class="analyst-name">Poojitha K</div><div class="analyst-role">Cybersecurity Analyst</div></div>
   </div>
 </header>
 
@@ -321,7 +321,7 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-hei
   <div class="nav-item" onclick="showView('mentor')"><span class="ico">👨‍🏫</span>Mentor Review<span class="nb gr">3</span></div>
   <div class="sb-bottom">
     <div class="sb-ver">CyberSOC SIEM v2.0</div>
-    <div class="sb-ver">© Rishabh Sankhla 2026</div>
+    <div class="sb-ver">© Poojitha K 2026</div>
     <div class="storage-bar"><span>💾</span><div class="storage-track"><div class="storage-fill" id="storageFill" style="width:0%"></div></div><span id="storageLabel">0%</span></div>
   </div>
 </aside>
@@ -524,7 +524,7 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-hei
       <div class="form-group"><label>Select Incident</label><select id="rptInc" style="width:100%;"></select></div>
       <div class="form-group"><label>Report Title</label><input type="text" id="rptTitle" placeholder="Security Incident Report" style="width:100%;"></div>
       <div class="form-row">
-        <div class="form-group"><label>Analyst</label><input type="text" id="rptAnalyst" value="Rishabh Sankhla" style="width:100%;"></div>
+        <div class="form-group"><label>Analyst</label><input type="text" id="rptAnalyst" value="Poojitha K" style="width:100%;"></div>
         <div class="form-group"><label>Classification</label><select id="rptClass" style="width:100%;"><option>CONFIDENTIAL</option><option>INTERNAL</option><option>PUBLIC</option></select></div>
       </div>
       <div class="form-group"><label>Organisation</label><input type="text" id="rptOrg" value="UptoSkills / CyberSOC Team" style="width:100%;"></div>
@@ -567,7 +567,7 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-hei
           </div>
         </div>
         <div class="form-group"><label>Confidence Filter</label><select id="stixConf" style="width:100%;"><option value="all">High + Medium + Low</option><option value="hm">High + Medium Only</option><option value="h">High Only</option></select></div>
-        <div class="form-group"><label>Producer Identity</label><input type="text" id="stixProducer" value="Rishabh Sankhla · CyberSOC SIEM v2.0" style="width:100%;"></div>
+        <div class="form-group"><label>Producer Identity</label><input type="text" id="stixProducer" value="Poojitha K · CyberSOC SIEM v2.0" style="width:100%;"></div>
         <button class="btn btn-p" onclick="generateSTIX()" style="width:100%;margin-top:.2rem;">Generate STIX 2.1 Bundle</button>
       </div>
       <div class="panel" style="margin-top:.9rem;"><div class="panel-title">Bundle Statistics</div><div id="stixStats"></div></div>
@@ -603,7 +603,7 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-hei
   <div class="form-row"><div class="form-group"><label>Source IP</label><input type="text" id="incSrc" style="width:100%;"></div><div class="form-group"><label>Target Asset</label><input type="text" id="incTgt" style="width:100%;"></div></div>
   <div class="form-row">
     <div class="form-group"><label>Attack Type</label><select id="incType" style="width:100%;"><option>SQL Injection</option><option>Brute Force</option><option>XSS</option><option>Command Injection</option><option>Port Scan</option><option>C2 Communication</option><option>Data Exfiltration</option><option>Ransomware</option><option>Phishing</option><option>Privilege Escalation</option><option>Lateral Movement</option></select></div>
-    <div class="form-group"><label>Analyst</label><input type="text" id="incAnalyst" value="Rishabh Sankhla" style="width:100%;"></div>
+    <div class="form-group"><label>Analyst</label><input type="text" id="incAnalyst" value="Poojitha K" style="width:100%;"></div>
   </div>
   <div class="form-group"><label>Description</label><textarea id="incDesc" style="width:100%;font-family:var(--font-mono);font-size:.68rem;" rows="3" placeholder="Describe what was observed..."></textarea></div>
   <div class="form-row"><div class="form-group"><label>Linked IOC</label><input type="text" id="incIOC" style="width:100%;" placeholder="IP, hash, or domain"></div><div class="form-group"><label>CVSS Score</label><input type="text" id="incCVSS" style="width:100%;" placeholder="e.g. 9.8"></div></div>
@@ -730,7 +730,7 @@ function seedData(){
      evidence:['Memory dump: Cobalt Strike beacon in svchost32.exe','Registry HKCU\\Run\\WindowsUpdate confirmed','Wireshark: HTTPS 60s periodic to 89.248.165.12','EDR alert: mimikatz.exe credential dumping tool'],
      remediation:['IMMEDIATELY isolate workstation-07 from network','Capture full memory before rebooting','Block 89.248.165.12 at DNS sink and perimeter firewall','Hunt for svchost32.exe across all endpoints','Remove HKCU\\Run\\WindowsUpdate registry key','Reset all domain credentials — treat as fully compromised']},
   ];
-  incSeed.forEach(inc=>{const d=new Date();d.setHours(d.getHours()-ri(1,8));S.incidents.push({id:'INC-'+String(S.incCounter++).padStart(4,'0'),...inc,created:fmtD(d),analyst:'Rishabh Sankhla'});});
+  incSeed.forEach(inc=>{const d=new Date();d.setHours(d.getHours()-ri(1,8));S.incidents.push({id:'INC-'+String(S.incCounter++).padStart(4,'0'),...inc,created:fmtD(d),analyst:'Poojitha K'});});
   const iocSeed=[
     {type:'IP',val:'185.220.101.42',actor:'Unknown Attacker',conf:'High',notes:'SQLi source. ASN: Tor exit node. Blocked at WAF.',linked:'INC-0001',tags:['sql-injection','tor']},
     {type:'IP',val:'45.33.32.156',actor:'Brute Force Operator',conf:'High',notes:'SSH brute-force. ASN: Linode LLC. 847 attempts.',linked:'INC-0002',tags:['brute-force','ssh']},
@@ -1121,7 +1121,7 @@ function toggleInc(id){const b=document.getElementById('ib-'+id);if(b)b.classLis
 function updStatus(id,status){const i=S.incidents.find(x=>x.id===id);if(i){i.status=status;renderIncidents();toast('Incident '+id+' → '+status.toUpperCase(),'success');updateBadges();autoSave();}}
 function createInc(){
   const title=document.getElementById('incTitle')?.value.trim();if(!title){toast('Title required','error');return;}
-  const inc={id:'INC-'+String(S.incCounter++).padStart(4,'0'),title,sev:document.getElementById('incSev')?.value,type:document.getElementById('incType')?.value,srcIP:document.getElementById('incSrc')?.value||rnd(IPS),target:document.getElementById('incTgt')?.value||rnd(DESTS),desc:document.getElementById('incDesc')?.value||'Under investigation.',cvss:document.getElementById('incCVSS')?.value||'',analyst:document.getElementById('incAnalyst')?.value||'Rishabh Sankhla',status:'open',created:now(),timeline:[{time:ts(),title:'Incident Created',desc:'Alert escalated by SOC Analyst. Investigation initiated.',color:'dc'}],mitre_tactics:[],iocs:document.getElementById('incIOC')?.value?[document.getElementById('incIOC').value]:[],evidence:[],remediation:[]};
+  const inc={id:'INC-'+String(S.incCounter++).padStart(4,'0'),title,sev:document.getElementById('incSev')?.value,type:document.getElementById('incType')?.value,srcIP:document.getElementById('incSrc')?.value||rnd(IPS),target:document.getElementById('incTgt')?.value||rnd(DESTS),desc:document.getElementById('incDesc')?.value||'Under investigation.',cvss:document.getElementById('incCVSS')?.value||'',analyst:document.getElementById('incAnalyst')?.value||'Poojitha K',status:'open',created:now(),timeline:[{time:ts(),title:'Incident Created',desc:'Alert escalated by SOC Analyst. Investigation initiated.',color:'dc'}],mitre_tactics:[],iocs:document.getElementById('incIOC')?.value?[document.getElementById('incIOC').value]:[],evidence:[],remediation:[]};
   S.incidents.unshift(inc);closeModal('incModal');renderIncidents();updateStats();updateBadges();toast('Incident '+inc.id+' created','success');
   ['incTitle','incSrc','incTgt','incDesc','incIOC','incCVSS'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});autoSave();
 }
@@ -1190,7 +1190,7 @@ function genReport(){
   const inc=S.incidents.find(x=>x.id===incId);
   if(!inc){toast('Select an incident first','error');return;}
   const title=document.getElementById('rptTitle')?.value||'Security Incident Report — '+inc.id;
-  const analyst=document.getElementById('rptAnalyst')?.value||'Rishabh Sankhla';
+  const analyst=document.getElementById('rptAnalyst')?.value||'Poojitha K';
   const cls=document.getElementById('rptClass')?.value||'CONFIDENTIAL';
   const org=document.getElementById('rptOrg')?.value||'CyberSOC';
   const summary=document.getElementById('rptSummary')?.value||`Incident ${inc.id} — ${inc.type} attack from ${inc.srcIP} targeting ${inc.target}. Severity: ${inc.sev}. Status: ${inc.status.toUpperCase()}.`;

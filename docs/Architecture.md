@@ -103,7 +103,7 @@ const ATYPES = [
   status: 'investigating',  // open|investigating|contained|resolved
   srcIP: '185.220.101.42',
   target: 'web-server-01',
-  analyst: 'Rishabh Sankhla',
+  analyst: 'Poojitha K',
   cvss: '9.8',
   created: '2026-06-28 14:00:00 UTC',
   desc: 'Description...',
@@ -175,4 +175,4 @@ function autoSave() {
 
 ---
 
-*Author: Rishabh Sankhla | CEH v13 | CyberSOC SIEM Platform v2.0 | 2026*
+*Author: Poojitha K | CEH v13 | CyberSOC SIEM Platform v2.0 | 2026*
