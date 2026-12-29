@@ -280,7 +280,3 @@ Works in all modern browsers: Chrome, Firefox, Safari, Edge. The SVG threat map 
 No IE11 support. The code uses ES2020+ features (optional chaining, nullish coalescing, `Array.from`, etc.).
 
 ---
-
-## License
-
-This project is licensed under the **MIT License**.
