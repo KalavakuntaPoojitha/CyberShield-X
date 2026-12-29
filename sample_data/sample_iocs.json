@@ -1,0 +1,180 @@
+{
+  "description": "Sample IOC data for CyberSOC SIEM Dashboard v2.0. STIX 2.1 compatible via exportSTIX().",
+  "schema_version": "2.0",
+  "export_date": "2026-06-28T14:00:00Z",
+  "analyst": "Rishabh Sankhla",
+  "iocs": [
+    {
+      "id": "IOC-001",
+      "type": "IP",
+      "val": "185.220.101.42",
+      "actor": "Unknown Attacker",
+      "conf": "High",
+      "notes": "SQLi source. ASN: Tor exit node. Blocked at WAF.",
+      "linked": "INC-0001",
+      "tags": [
+        "sql-injection",
+        "tor"
+      ],
+      "added": "2026-06-28 14:22:00 UTC"
+    },
+    {
+      "id": "IOC-002",
+      "type": "IP",
+      "val": "45.33.32.156",
+      "actor": "Brute Force Operator",
+      "conf": "High",
+      "notes": "SSH brute-force. ASN: Linode LLC. 847 attempts.",
+      "linked": "INC-0002",
+      "tags": [
+        "brute-force",
+        "ssh"
+      ],
+      "added": "2026-06-28 09:23:00 UTC"
+    },
+    {
+      "id": "IOC-003",
+      "type": "IP",
+      "val": "89.248.165.12",
+      "actor": "APT28 (Fancy Bear)",
+      "conf": "High",
+      "notes": "C2 server. Cobalt Strike. ASN: AS12816 Leaseweb NL. Block DNS+firewall.",
+      "linked": "INC-0003",
+      "tags": [
+        "c2",
+        "cobalt-strike",
+        "apt28"
+      ],
+      "added": "2026-06-28 11:05:00 UTC"
+    },
+    {
+      "id": "IOC-004",
+      "type": "Hash",
+      "val": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4",
+      "actor": "Lazarus Group",
+      "conf": "Medium",
+      "notes": "Malicious dropper MD5. File: svchost32.exe (masquerades as Windows service).",
+      "linked": "INC-0003",
+      "tags": [
+        "dropper",
+        "persistence"
+      ],
+      "added": "2026-06-28 11:10:00 UTC"
+    },
+    {
+      "id": "IOC-005",
+      "type": "Hash",
+      "val": "deadbeef12345678deadbeef12345678cafebabe00112233cafebabe00112233",
+      "actor": "REvil Ransomware",
+      "conf": "High",
+      "notes": "REvil v2.3 encryptor SHA-256. Drops !!!-Restore-My-Files-!!!.txt",
+      "linked": "",
+      "tags": [
+        "ransomware",
+        "revil"
+      ],
+      "added": "2026-06-28 13:00:00 UTC"
+    },
+    {
+      "id": "IOC-006",
+      "type": "Domain",
+      "val": "evil.corp.ru",
+      "actor": "APT28 (Fancy Bear)",
+      "conf": "High",
+      "notes": "C2 domain DNScat2 tunneling. Registered via privacy proxy. Sinkholed.",
+      "linked": "INC-0003",
+      "tags": [
+        "c2",
+        "dns-tunnel",
+        "apt28"
+      ],
+      "added": "2026-06-28 11:15:00 UTC"
+    },
+    {
+      "id": "IOC-007",
+      "type": "Domain",
+      "val": "malware-c2.net",
+      "actor": "Fin7",
+      "conf": "High",
+      "notes": "Carbanak C2. Fin7 financial crime group.",
+      "linked": "",
+      "tags": [
+        "c2",
+        "carbanak",
+        "fin7"
+      ],
+      "added": "2026-06-28 08:00:00 UTC"
+    },
+    {
+      "id": "IOC-008",
+      "type": "URL",
+      "val": "http://89.248.165.12/update.exe",
+      "actor": "APT28 (Fancy Bear)",
+      "conf": "High",
+      "notes": "Cobalt Strike stager download URL.",
+      "linked": "INC-0003",
+      "tags": [
+        "payload-url",
+        "stager"
+      ],
+      "added": "2026-06-28 11:20:00 UTC"
+    },
+    {
+      "id": "IOC-009",
+      "type": "IP",
+      "val": "203.0.113.99",
+      "actor": "Unknown",
+      "conf": "Low",
+      "notes": "Port scan activity. Unconfirmed \u2014 monitoring.",
+      "linked": "",
+      "tags": [
+        "recon",
+        "unconfirmed"
+      ],
+      "added": "2026-06-28 07:30:00 UTC"
+    },
+    {
+      "id": "IOC-010",
+      "type": "Hash",
+      "val": "cafebabe00112233cafebabe00112233ab12cd34ef56ab12cd34ef56ab12cd34",
+      "actor": "LockBit Affiliate",
+      "conf": "Medium",
+      "notes": "LockBit 3.0 encryptor. Drops ransom note on Desktop.",
+      "linked": "",
+      "tags": [
+        "ransomware",
+        "lockbit"
+      ],
+      "added": "2026-05-28 16:00:00 UTC"
+    },
+    {
+      "id": "IOC-011",
+      "type": "Email",
+      "val": "billing@company-invoices.ru",
+      "actor": "APT28 (Fancy Bear)",
+      "conf": "High",
+      "notes": "Phishing sender for invoice_2026.docx campaign.",
+      "linked": "INC-0003",
+      "tags": [
+        "phishing",
+        "spearphishing"
+      ],
+      "added": "2026-06-28 10:55:00 UTC"
+    },
+    {
+      "id": "IOC-012",
+      "type": "Hash",
+      "val": "5d41402abc4b2a76b9719d911017c592",
+      "actor": "Unknown",
+      "conf": "Low",
+      "notes": "Suspicious file on compromised host. Under analysis.",
+      "linked": "",
+      "tags": [
+        "unknown",
+        "pending"
+      ],
+      "added": "2026-06-28 12:00:00 UTC"
+    }
+  ],
+  "stix21_note": "Export via STIX 2.1 tab in dashboard or call generateSTIX() in browser console"
+}

@@ -1,0 +1,71 @@
+{
+  "description": "Sample incident data format for CyberSOC SIEM Dashboard v2.0",
+  "schema_version": "2.0",
+  "incidents": [
+    {
+      "id": "INC-0001",
+      "title": "SQL Injection Campaign on /login.php",
+      "sev": "CRITICAL",
+      "type": "SQL Injection",
+      "status": "investigating",
+      "srcIP": "185.220.101.42",
+      "target": "web-server-01",
+      "analyst": "Rishabh Sankhla",
+      "cvss": "9.8",
+      "created": "2026-06-28 14:00:00 UTC",
+      "desc": "Attacker executed UNION-based SQL injection against /login.php. Admin credentials compromised. 5 user records exfiltrated.",
+      "timeline": [
+        {
+          "time": "14:22:01",
+          "title": "Initial reconnaissance",
+          "desc": "Nmap SYN scan of 443/80 from 185.220.101.42",
+          "color": "dc"
+        },
+        {
+          "time": "14:24:15",
+          "title": "SQL injection probe",
+          "desc": "First payload: username=' OR 1=1-- Returned 200 OK",
+          "color": "da"
+        },
+        {
+          "time": "14:26:33",
+          "title": "UNION attack confirmed",
+          "desc": "UNION SELECT user,password,email FROM users-- executed",
+          "color": "do"
+        },
+        {
+          "time": "14:28:01",
+          "title": "Credential exfiltration",
+          "desc": "5 user credential pairs extracted",
+          "color": "dr"
+        },
+        {
+          "time": "14:29:45",
+          "title": "Admin authentication",
+          "desc": "Login with cracked admin credentials",
+          "color": "dr"
+        }
+      ],
+      "mitre_tactics": [
+        "T1190",
+        "T1078",
+        "T1505"
+      ],
+      "iocs": [
+        "185.220.101.42"
+      ],
+      "evidence": [
+        "Apache access.log: GET /login.php?user=%27%20UNION...",
+        "MySQL error.log: Table users selected at 14:26:33",
+        "WAF log: UNION keyword triggered at 14:29:45"
+      ],
+      "remediation": [
+        "Apply parameterised queries to /login.php",
+        "Reset all user passwords",
+        "Block 185.220.101.42 at WAF",
+        "Review DB logs for exfiltration",
+        "Enable MySQL query logging"
+      ]
+    }
+  ]
+}

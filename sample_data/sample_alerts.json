@@ -1,0 +1,76 @@
+{
+  "description": "Sample alert data format for CyberSOC SIEM Dashboard v2.0",
+  "schema_version": "2.0",
+  "alerts": [
+    {
+      "id": "ALT-0001",
+      "time": "2026-06-28 14:22:01 UTC",
+      "srcIP": "185.220.101.42",
+      "rule": "SQL Injection Attack",
+      "dest": "web-server-01",
+      "sev": "CRITICAL",
+      "count": 15,
+      "tactic": "Initial Access",
+      "tech": "T1190",
+      "cat": "SQLi",
+      "status": "open",
+      "payload": "' UNION SELECT user,password FROM users--"
+    },
+    {
+      "id": "ALT-0002",
+      "time": "2026-06-28 14:35:22 UTC",
+      "srcIP": "45.33.32.156",
+      "rule": "Brute Force Login",
+      "dest": "auth-server",
+      "sev": "HIGH",
+      "count": 847,
+      "tactic": "Credential Access",
+      "tech": "T1110",
+      "cat": "BruteForce",
+      "status": "open",
+      "payload": "847 failed SSH auth attempts"
+    },
+    {
+      "id": "ALT-0003",
+      "time": "2026-06-28 11:01:12 UTC",
+      "srcIP": "10.0.0.15",
+      "rule": "C2 Beacon Pattern",
+      "dest": "89.248.165.12:443",
+      "sev": "CRITICAL",
+      "count": 42,
+      "tactic": "Command and Control",
+      "tech": "T1071",
+      "cat": "C2",
+      "status": "open",
+      "payload": "Periodic HTTPS beacon 60s jitter"
+    },
+    {
+      "id": "ALT-0004",
+      "time": "2026-06-28 09:15:00 UTC",
+      "srcIP": "203.0.113.99",
+      "rule": "Port Scan Detected",
+      "dest": "network-segment",
+      "sev": "LOW",
+      "count": 65535,
+      "tactic": "Reconnaissance",
+      "tech": "T1046",
+      "cat": "Recon",
+      "status": "dismissed",
+      "payload": "SYN scan 65535 ports"
+    },
+    {
+      "id": "ALT-0005",
+      "time": "2026-06-28 13:45:00 UTC",
+      "srcIP": "89.248.165.12",
+      "rule": "Ransomware Detected",
+      "dest": "fileserver-01",
+      "sev": "CRITICAL",
+      "count": 1,
+      "tactic": "Impact",
+      "tech": "T1486",
+      "cat": "Ransomware",
+      "status": "open",
+      "payload": "Mass .locked extension change 500 files/min"
+    }
+  ]
+}
